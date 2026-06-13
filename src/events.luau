@@ -67,12 +67,13 @@ function events.client(node: vdom.Node, events_shims: { [string]: EventShim<unkn
 		local idx = 0
 		for key, value in events_shims do
 			idx += 1
+			local state_idx = idx
 			local event = {}
 
 			function event:fire(value: unknown)
 				node.state = node.state or {}
 				assert(node.state)
-				node.state[idx] = value
+				node.state[state_idx] = value
 			end
 
 			events[key] = event :: any
@@ -98,11 +99,12 @@ function events.server(node: vdom.Node, events_shims: { [string]: EventShim<unkn
 		local idx = 0
 		for key, value in events_shims do
 			idx += 1
+			local state_idx = idx
 			local event = {}
 
 			function event:poll(value: unknown)
 				local incoming_diff = server_events_diff[node]
-				return incoming_diff and incoming_diff.events and incoming_diff.events[idx] :: any
+				return incoming_diff and incoming_diff.events and incoming_diff.events[state_idx] :: any
 			end
 
 			events[key] = event :: any

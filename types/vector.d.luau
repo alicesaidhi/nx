@@ -17,4 +17,4 @@ declare vector: {
 	
 	zero: vector,
 	one: vector,
-}
+-- }

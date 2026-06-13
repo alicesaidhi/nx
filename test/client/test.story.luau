@@ -11,6 +11,8 @@ return function(target)
 	local count = 0
 	local current_tab = "tab 1"
 	local values = {}
+	local checked = false
+
 	local c = RunService.PreRender:Connect(function(dt)
 		no.set_client_fired_events(main, pending_diff)
 		table.insert(values, dt)
@@ -35,8 +37,17 @@ return function(target)
 			scope:input("input", { placeholder = "meow", text = "" })
 			scope:separator("m", "bleh this sucks!!!")
 			scope:label("count1", `count: {count}`)
-			scope:checkbox("checked", { text = "checked", checked = true })
-			scope:checkbox("unchecked", { text = "unchecked", checked = false })
+			scope:checkbox("checked", { text = "checked", checked = true, interactable = false })
+			scope:checkbox("unchecked", { text = "unchecked", checked = false, interactable = false })
+			if
+				scope:checkbox(
+					"interactable checkbox",
+					{ text = "interactable", checked = checked, interactable = true }
+				).activated
+			then
+				checked = not checked
+			end
+
 			scope:dropdown("dropdown", { set_to = "grapejuice", options = { "meow", "grapejuice", "hii" } })
 
 			do

@@ -54,15 +54,16 @@ stylesheets.append_sheet({
 type Props = {
 	text: string,
 	checked: boolean,
+	interactable: boolean?,
 }
 
 local checkbox = widget_registrar.register("nx_checkbox", {
 	toggled = events.event(),
 }, (nil :: any) :: widget_registrar.Serde<Props>)
 
-return checkbox.construct(function(props: { text: string, checked: boolean }, scope, events)
+return checkbox.construct(function(props: { text: string, checked: boolean, interactable: boolean? }, scope, events)
 	return props, {
-		fired = (events.toggled:poll() or false) :: boolean,
+		activated = (events.toggled:poll() or false) :: boolean,
 	}
 end, function(scope, events)
 	local checkbox_icon = create("ImageLabel")({
@@ -95,6 +96,7 @@ end, function(scope, events)
 			checkbox:RemoveTag("checked")
 		end
 
+		checkbox.Interactable = if props.interactable == nil then true else props.interactable
 		text.Text = props.text
 	end)
 
