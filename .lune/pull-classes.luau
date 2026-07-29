@@ -15,6 +15,10 @@ local txt = { "export type Classes = {" }
 
 for _, class in result.Classes do
 	local name = class.Name
+	if class.Tags and table.find(class.Tags, "Service") then
+		continue
+	end
+
 	if string.find(name, " ") then
 		continue
 	end

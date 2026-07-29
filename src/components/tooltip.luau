@@ -60,7 +60,7 @@ end, function(scope, events, parent)
 
 	local tooltip = create("Frame")({
 		Name = scope.key,
-		tags = { "nx_tooltip", "container", "tooltip" },
+		tags = { "nx_tooltip", "container", "tooltip", "enforce_min_size" },
 
 		label,
 	})

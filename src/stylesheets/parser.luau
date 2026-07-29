@@ -84,7 +84,7 @@ export type Selector =
 
 export type SelectorList = { { Selector } }
 
-export type Classes = classes.Classes
+type Classes = classes.Classes
 
 type function lex_selector(str: string)
 	local function char(c: string)

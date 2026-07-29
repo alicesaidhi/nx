@@ -7,9 +7,15 @@ local widget_registrar = require("../widget_registrar")
 local rule = define_styles.rule
 
 stylesheets.append_sheet({
+	rule(".enforce_min_size >> .nx_graph GuiObject")({
+		rule("::UISizeConstraint")({
+			MinSize = Vector2.new(400, 0),
+		}),
+	}),
+
 	rule(".nx_graph GuiObject")({
-		AutomaticSize = Enum.AutomaticSize.X,
-		Size = UDim2.fromOffset(0, 200),
+		-- AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.new(1, 0, 0, 200),
 
 		BackgroundColor3 = theme.background(-1),
 		BackgroundTransparency = 0,
@@ -26,26 +32,43 @@ stylesheets.append_sheet({
 			Visible = true,
 		}),
 
-		rule("> GuiObject #graph")({
+		rule("> ScrollingFrame #graph_container")({
 			LayoutOrder = 10,
-			Size = UDim2.new(0, 400, 1, 0),
+			Size = UDim2.new(0, 0, 1, 0),
 
-			rule(">> #path Path2D")({
-				Color3 = theme.text,
-				Closed = false,
-				Thickness = 1,
-				ZIndex = 100,
+			AutomaticCanvasSize = Enum.AutomaticSize.X,
+			CanvasSize = UDim2.new(),
+			ScrollBarThickness = 3,
+
+			rule("> GuiObject #graph")({
+				Size = UDim2.fromScale(1, 1),
+
+				rule("::UISizeConstraint")({
+					MinSize = Vector2.new(360, 0),
+				}),
+
+				rule(">> #path Path2D")({
+					Color3 = theme.text,
+					Closed = false,
+					Thickness = 1,
+					ZIndex = 100,
+				}),
+				rule(">> #lines Path2D")({
+					Color3 = theme.background(8),
+					Closed = false,
+					Thickness = 0.5,
+				}),
 			}),
-			rule(">> #lines Path2D")({
-				Color3 = theme.background(8),
-				Closed = false,
-				Thickness = 0.5,
+
+			rule("::UIFlexItem")({
+				FlexMode = Enum.UIFlexMode.Fill,
 			}),
 		}),
 
 		rule("::UIListLayout")({
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			FillDirection = Enum.FillDirection.Horizontal,
+			HorizontalFlex = Enum.UIFlexAlignment.SpaceBetween,
 		}),
 
 		rule("::UIStroke")({
@@ -401,11 +424,6 @@ end, function(scope, events)
 	local lines_x = create("Path2D")({
 		Name = "lines",
 	})
-	local lines_y = create("Path2D")({
-		Name = "lines",
-	})
-
-	local labels = {}
 
 	local lines_y = create("Path2D")({
 		Name = "lines",
@@ -419,6 +437,12 @@ end, function(scope, events)
 		lines_y,
 	})
 
+	local graph_container = create("ScrollingFrame")({
+		Name = "graph_container",
+
+		graph,
+	})
+
 	local labels = create("Frame")({
 		Name = "labels",
 	})
@@ -428,7 +452,7 @@ end, function(scope, events)
 		tags = { "nx_graph" },
 
 		labels,
-		graph,
+		graph_container,
 	})
 
 	local labels_storage: { TextLabel } = {}

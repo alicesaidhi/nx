@@ -19,7 +19,7 @@ export type WriteScopeBase = {
 	parent_diff: vdom.NodeDiff,
 	incoming_diff: vdom.NodeDiff?,
 	idx: number?,
-	get_state: <T>(T?) -> (T, (T) -> ()),
+	get_state: <T>(T?) -> (T, (T) -> T),
 }
 
 export type EmitScopeBase<Out> = {
@@ -118,7 +118,7 @@ local function get_scope(node: vdom.Node, diff: vdom.NodeDiff, outgoing: vdom.No
 			assert(node.state)
 
 			return node.state[scope.idx] :: T,
-				function(value: T)
+				function(value: T): T
 					assert(node.state)
 					node.state[scope.idx] = value
 					return value
